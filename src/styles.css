@@ -3,11 +3,13 @@
   --bg: #060606;
   --surface: #0d0d0d;
   --surface2: #151515;
-  --ink: #f4f1ec;
-  --muted: rgba(244, 241, 236, 0.64);
-  --faint: rgba(244, 241, 236, 0.12);
-  --orange: #f97316;
-  --orange2: #ea580c;
+  --ink: #f1f3ec;
+  --muted: rgba(241, 243, 236, 0.64);
+  --faint: rgba(241, 243, 236, 0.12);
+  /* Higgsfield-style lime: the same colour as the hero film's void */
+  --accent: #d1ff1a;
+  --accent-2: #bdf000;
+  --accent-ink: #0b0d05; /* text that sits on the lime */
   --display: "Sofia Sans Condensed", "Inter", system-ui, sans-serif;
   --editorial: "Cormorant Garamond", Georgia, serif;
   --script: "Burgues Script", "Imperial Script", "Pinyon Script", cursive;
@@ -34,7 +36,7 @@ body {
   background:
     radial-gradient(
       circle at 85% 8%,
-      rgba(249, 115, 22, 0.16),
+      rgba(209, 255, 26, 0.07),
       transparent 26rem
     ),
     linear-gradient(180deg, #090909 0%, var(--bg) 38%, #090909 100%);
@@ -49,8 +51,8 @@ button {
   font: inherit;
 }
 ::selection {
-  background: var(--orange);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 ::-webkit-scrollbar {
   width: 3px;
@@ -59,7 +61,7 @@ button {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .site-nav {
@@ -72,7 +74,7 @@ button {
   align-items: center;
   padding: 0 clamp(16px, 3vw, 46px);
   pointer-events: none;
-  mix-blend-mode: difference;
+  color: var(--ink);
 }
 .brand {
   justify-self: start;
@@ -83,13 +85,15 @@ button {
   line-height: 0.78;
   text-transform: uppercase;
   pointer-events: auto;
-  transition: transform 160ms var(--ease-out);
+  transition:
+    transform 160ms var(--ease-out),
+    color 200ms ease;
 }
 .brand:active {
   transform: scale(0.97);
 }
 .brand span {
-  color: var(--orange);
+  color: var(--accent);
 }
 .nav-pill {
   display: inline-flex;
@@ -102,6 +106,10 @@ button {
   color: #fff;
   backdrop-filter: blur(18px);
   pointer-events: auto;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 .nav-pill a,
 .contact-pill {
@@ -123,17 +131,31 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 999px;
-  background-color: #fff;
-  color: #090909;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid rgba(209, 255, 26, 0.4);
   box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
   pointer-events: auto;
-  mix-blend-mode: normal;
   font-weight: 700;
+}
+/* Nav over the lime contact section: swap to ink so it stays legible */
+.site-nav.is-on-lime .brand,
+.site-nav.is-on-lime .brand span {
+  color: var(--accent-ink);
+}
+.site-nav.is-on-lime .nav-pill {
+  color: var(--accent-ink);
+  background: rgba(11, 13, 5, 0.06);
+  border-color: rgba(11, 13, 5, 0.18);
+}
+.site-nav.is-on-lime .contact-pill {
+  background-color: var(--accent-ink);
+  color: var(--accent);
+  border-color: var(--accent-ink);
 }
 .nav-pill a:focus-visible,
 .contact-pill:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .contact-pill svg {
@@ -181,7 +203,7 @@ button {
   background:
     radial-gradient(
       circle at 52% 47%,
-      rgba(249, 115, 22, 0.08),
+      rgba(209, 255, 26, 0.08),
       transparent 34%
     ),
     linear-gradient(
@@ -255,7 +277,7 @@ button {
   letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--accent);
   overflow: visible;
 }
 .hero-morph {
@@ -296,7 +318,7 @@ button {
   -webkit-font-smoothing: antialiased;
 }
 .liquid-title-line--accent {
-  color: var(--orange);
+  color: var(--accent);
 }
 .liquid-title-line--ink {
   color: var(--ink);
@@ -348,17 +370,17 @@ button {
 .btn-primary {
   min-height: 43px;
   border-radius: 999px;
-  background-color: var(--orange);
-  color: #fff;
+  background-color: var(--accent);
+  color: var(--accent-ink);
   padding: 0 19px;
-  box-shadow: 0 18px 44px rgba(249, 115, 22, 0.28);
+  box-shadow: 0 18px 44px rgba(209, 255, 26, 0.16);
 }
 .btn-text {
   color: rgba(255, 255, 255, 0.78);
 }
 .btn-primary:focus-visible,
 .btn-text:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 
@@ -384,7 +406,7 @@ button {
 .cue small {
   display: block;
   margin-bottom: 8px;
-  color: var(--orange);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -442,7 +464,7 @@ button {
   bottom: 0;
   height: 4px;
   width: 100%;
-  background: var(--orange);
+  background: var(--accent);
   transform: scaleX(var(--p, 0));
   transform-origin: left center;
   transition: transform 80ms linear;
@@ -479,7 +501,7 @@ button {
   display: grid;
   place-items: center;
   font-style: normal;
-  color: var(--orange);
+  color: var(--accent);
   animation: scrollHintBounce 2.4s var(--ease-in-out) infinite;
 }
 @keyframes scrollHintBounce {
@@ -519,7 +541,7 @@ section {
   text-transform: uppercase;
 }
 .section-title em {
-  color: var(--orange);
+  color: var(--accent);
   font-style: normal;
 }
 
@@ -569,7 +591,7 @@ section {
   font-size: clamp(40px, 4.5vw, 68px);
   line-height: 0.78;
   letter-spacing: -0.06em;
-  color: var(--orange);
+  color: var(--accent);
   text-transform: uppercase;
 }
 .stat-card span {
@@ -603,8 +625,8 @@ section {
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(244, 241, 236, 0.035) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(244, 241, 236, 0.028) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(241, 243, 236, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(241, 243, 236, 0.028) 1px, transparent 1px);
   background-size:
     120px 100%,
     100% 86px;
@@ -639,14 +661,14 @@ section {
     ),
     linear-gradient(
       180deg,
-      rgba(249, 115, 22, 0.055),
+      rgba(209, 255, 26, 0.055),
       transparent 36%,
-      rgba(244, 241, 236, 0.035)
+      rgba(241, 243, 236, 0.035)
     ),
     linear-gradient(
       90deg,
       transparent 0 49.95%,
-      rgba(244, 241, 236, 0.09) 49.95% 50.05%,
+      rgba(241, 243, 236, 0.09) 49.95% 50.05%,
       transparent 50.05%
     );
   pointer-events: none;
@@ -679,8 +701,8 @@ section {
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(249, 115, 22, 0.78),
-    rgba(244, 241, 236, 0.22),
+    rgba(209, 255, 26, 0.78),
+    rgba(241, 243, 236, 0.22),
     transparent 82%
   );
   opacity: 0.66;
@@ -696,7 +718,7 @@ section {
   letter-spacing: 0.055em;
   line-height: 0.9;
   text-transform: uppercase;
-  color: rgba(244, 241, 236, 0.7);
+  color: rgba(241, 243, 236, 0.7);
   text-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 .reel-title-script {
@@ -708,15 +730,15 @@ section {
   font-size: clamp(82px, 13vw, 184px);
   font-weight: 400;
   line-height: 0.72;
-  color: rgba(244, 241, 236, 0.95);
+  color: rgba(241, 243, 236, 0.95);
   text-shadow:
     0 18px 54px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(249, 115, 22, 0.06);
+    0 0 28px rgba(209, 255, 26, 0.06);
   white-space: nowrap;
 }
 .reel-note {
   max-width: 390px;
-  border-left: 1px solid rgba(249, 115, 22, 0.36);
+  border-left: 1px solid rgba(209, 255, 26, 0.36);
   padding-left: 18px;
   color: var(--muted);
   font-family: var(--mono);
@@ -734,7 +756,7 @@ section {
   aspect-ratio: 16/9;
   overflow: hidden;
   border-radius: 8px;
-  border: 1px solid rgba(244, 241, 236, 0.13);
+  border: 1px solid rgba(241, 243, 236, 0.13);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent), #050505;
   box-shadow:
@@ -811,7 +833,7 @@ section {
   opacity: 1;
 }
 .service-card span {
-  color: var(--orange);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -844,8 +866,9 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #f5f4f2;
-  color: #101010;
+  /* closing section flips to the hero film's lime, ink on top */
+  background: var(--accent);
+  color: var(--accent-ink);
   overflow: hidden;
   isolation: isolate;
 }
@@ -884,17 +907,17 @@ section {
   background:
     linear-gradient(
       90deg,
-      rgba(243, 242, 239, 0.5),
+      rgba(209, 255, 26, 0.5),
       transparent 34%,
       transparent 68%,
-      rgba(243, 242, 239, 0.48)
+      rgba(209, 255, 26, 0.48)
     ),
     linear-gradient(
       180deg,
-      rgba(243, 242, 239, 0.2) 0%,
+      rgba(209, 255, 26, 0.2) 0%,
       transparent 42%,
       transparent 88%,
-      rgba(243, 242, 239, 0.32) 100%
+      rgba(209, 255, 26, 0.32) 100%
     );
   pointer-events: none;
   mask-image: linear-gradient(
@@ -936,11 +959,13 @@ section {
   text-transform: uppercase;
 }
 .contact-title em {
-  color: var(--orange);
+  /* outlined accent word: lime can't sit on lime, so the stroke carries it */
+  color: transparent;
+  -webkit-text-stroke: clamp(1.5px, 0.18vw, 2.5px) var(--accent-ink);
   font-style: normal;
 }
 .contact-copy {
-  color: rgba(16, 16, 16, 0.62);
+  color: rgba(11, 13, 5, 0.7);
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.7;
@@ -958,7 +983,7 @@ section {
 .contact-links a {
   display: inline-flex;
   width: max-content;
-  border-bottom: 1px solid rgba(16, 16, 16, 0.24);
+  border-bottom: 1px solid rgba(11, 13, 5, 0.3);
   padding-bottom: 5px;
   transition:
     color 160ms var(--ease-out),
@@ -966,7 +991,7 @@ section {
     transform 160ms var(--ease-out);
 }
 .contact-links a:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 5px;
 }
 .footer-block {
@@ -977,7 +1002,7 @@ section {
   margin-top: clamp(76px, 10vw, 126px);
 }
 .footer-logo {
-  color: #101010;
+  color: var(--accent-ink);
   /* signature script: a sign-off that contrasts with the condensed contact headline */
   font-family: "Pinyon Script", var(--script);
   font-size: clamp(84px, 12vw, 176px);
@@ -1005,7 +1030,7 @@ section {
   clip-path: inset(0 -0.4em -0.6em -0.4em);
 }
 .footer-logo-reveal:focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -1022,12 +1047,12 @@ section {
 .footer-logo-cell--alt {
   font-size: 0.82em;
   letter-spacing: 0;
-  color: var(--orange);
+  color: var(--accent-ink);
   text-shadow:
-    0 1px 1px rgba(16, 16, 16, 0.08),
-    0 4px 8px rgba(249, 115, 22, 0.12),
-    0 14px 24px rgba(249, 115, 22, 0.14),
-    0 28px 48px rgba(16, 16, 16, 0.1);
+    0 1px 1px rgba(11, 13, 5, 0.08),
+    0 4px 8px rgba(11, 13, 5, 0.08),
+    0 14px 24px rgba(11, 13, 5, 0.1),
+    0 28px 48px rgba(11, 13, 5, 0.12);
 }
 .footer-logo-cell .ch {
   display: inline-block;
@@ -1065,9 +1090,9 @@ section {
   gap: 16px;
   margin-top: 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--accent-ink);
   padding: 12px 16px;
-  color: rgba(16, 16, 16, 0.56);
+  color: rgba(209, 255, 26, 0.72);
   font-family: var(--mono);
   font-size: 10px;
   text-transform: uppercase;
@@ -1096,30 +1121,37 @@ body.motion-ready .service-card:not(.revealed) {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-pill a:hover {
-    color: var(--orange);
+    color: var(--accent);
   }
   .contact-pill:hover {
-    background-color: var(--orange);
-    color: #fff;
+    background-color: var(--accent-2);
+    color: var(--accent-ink);
     transform: translateY(-1px);
+  }
+  .site-nav.is-on-lime .contact-pill:hover {
+    background-color: #000;
+    color: var(--accent);
+  }
+  .site-nav.is-on-lime .nav-pill a:hover {
+    color: rgba(11, 13, 5, 0.55);
   }
   .contact-pill:hover svg {
     transform: translate(2px, -2px) rotate(-8deg);
   }
   .btn-primary:hover {
-    background-color: var(--orange2);
+    background-color: var(--accent-2);
     transform: translateY(-2px);
-    box-shadow: 0 20px 48px rgba(249, 115, 22, 0.34);
+    box-shadow: 0 20px 48px rgba(209, 255, 26, 0.2);
   }
   .btn-text:hover {
-    color: var(--orange);
+    color: var(--accent);
     transform: translateX(3px);
   }
   .service-card:hover {
-    border-color: rgba(249, 115, 22, 0.45);
+    border-color: rgba(209, 255, 26, 0.45);
   }
   .stat-card:hover {
-    border-color: rgba(249, 115, 22, 0.32);
+    border-color: rgba(209, 255, 26, 0.32);
     transform: translateY(-2px);
     background: linear-gradient(
       180deg,
@@ -1128,18 +1160,18 @@ body.motion-ready .service-card:not(.revealed) {
     );
   }
   .reel-frame:hover {
-    border-color: rgba(249, 115, 22, 0.4);
+    border-color: rgba(209, 255, 26, 0.4);
     box-shadow:
       0 50px 130px rgba(0, 0, 0, 0.72),
-      0 0 0 1px rgba(249, 115, 22, 0.22);
+      0 0 0 1px rgba(209, 255, 26, 0.22);
   }
   .footer-bar:hover {
-    background: rgba(255, 255, 255, 0.92);
+    background: #000;
     box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
   }
   .contact-links a:hover {
-    color: var(--orange);
-    border-color: var(--orange);
+    color: #000;
+    border-color: #000;
     transform: translateX(4px);
   }
 }
@@ -1282,8 +1314,8 @@ body.motion-ready .service-card:not(.revealed) {
     background-image: linear-gradient(
       180deg,
       transparent 0%,
-      rgba(249, 115, 22, 0.55) 30%,
-      rgba(249, 115, 22, 0.22) 78%,
+      rgba(209, 255, 26, 0.55) 30%,
+      rgba(209, 255, 26, 0.22) 78%,
       transparent 100%
     );
     background-size: auto;
@@ -1473,7 +1505,7 @@ body.motion-ready .service-card:not(.revealed) {
   }
 }
 
-/* Headline word reveal: each word rises out of its own mask, then accent words ink to orange */
+/* Headline word reveal: each word rises out of its own mask, then accent words ink to lime */
 .split-title .word {
   display: inline-block;
   /* clip only below the line so tall caps are never cut at the top */

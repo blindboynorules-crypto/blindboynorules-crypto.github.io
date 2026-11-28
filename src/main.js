@@ -539,7 +539,7 @@ setTimeout(() => {
   const amountY = coarsePointer ? 48 : 78;
   const separation = coarsePointer ? 100 : 110;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf3f2ef, 1800, 9000);
+  scene.fog = new THREE.Fog(0xd1ff1a, 1800, 9000);
 
   const camera = new THREE.PerspectiveCamera(60, 1, 1, 10000);
   camera.position.set(0, 355, 1220);
@@ -569,8 +569,8 @@ setTimeout(() => {
 
       const warmPoint = (ix * 3 + iy) % 11 === 0;
       const palePoint = (ix + iy * 2) % 13 === 0;
-      if (warmPoint) colors.push(0.98, 0.42, 0.06);
-      else if (palePoint) colors.push(0.74, 0.68, 0.58);
+      if (warmPoint) colors.push(0.3, 0.42, 0.0);
+      else if (palePoint) colors.push(0.56, 0.66, 0.12);
       else colors.push(0.055, 0.052, 0.048);
     }
   }
@@ -703,3 +703,16 @@ setTimeout(() => {
     logo.addEventListener("click", () => flip(!logo.classList.contains("is-flipped")));
   }
 })();
+
+// Nav sits over dark sections everywhere except the lime contact section:
+// flip it to ink while that section is under the bar.
+{
+  const nav = document.querySelector(".site-nav");
+  const limeSection = document.querySelector(".contact-section");
+  if (nav && limeSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => nav.classList.toggle("is-on-lime", entry.isIntersecting),
+      { rootMargin: "0px 0px -92% 0px" },
+    ).observe(limeSection);
+  }
+}
