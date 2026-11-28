@@ -10,6 +10,7 @@
   --accent: #d1ff1a;
   --accent-2: #bdf000;
   --accent-ink: #0b0d05; /* text that sits on the lime */
+  --ink-soft: #8d9088; /* second tone for two-tone headlines; lime stays a small accent */
   --display: "Sofia Sans Condensed", "Inter", system-ui, sans-serif;
   --editorial: "Cormorant Garamond", Georgia, serif;
   --script: "Burgues Script", "Imperial Script", "Pinyon Script", cursive;
@@ -36,7 +37,7 @@ body {
   background:
     radial-gradient(
       circle at 85% 8%,
-      rgba(209, 255, 26, 0.07),
+      rgba(241, 243, 236, 0.035),
       transparent 26rem
     ),
     linear-gradient(180deg, #090909 0%, var(--bg) 38%, #090909 100%);
@@ -131,27 +132,12 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 999px;
-  background-color: var(--accent);
-  color: var(--accent-ink);
-  border: 1px solid rgba(209, 255, 26, 0.4);
+  background-color: #fff;
+  color: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
   pointer-events: auto;
   font-weight: 700;
-}
-/* Nav over the lime contact section: swap to ink so it stays legible */
-.site-nav.is-on-lime .brand,
-.site-nav.is-on-lime .brand span {
-  color: var(--accent-ink);
-}
-.site-nav.is-on-lime .nav-pill {
-  color: var(--accent-ink);
-  background: rgba(11, 13, 5, 0.06);
-  border-color: rgba(11, 13, 5, 0.18);
-}
-.site-nav.is-on-lime .contact-pill {
-  background-color: var(--accent-ink);
-  color: var(--accent);
-  border-color: var(--accent-ink);
 }
 .nav-pill a:focus-visible,
 .contact-pill:focus-visible {
@@ -203,7 +189,7 @@ button {
   background:
     radial-gradient(
       circle at 52% 47%,
-      rgba(209, 255, 26, 0.08),
+      rgba(241, 243, 236, 0.04),
       transparent 34%
     ),
     linear-gradient(
@@ -277,7 +263,7 @@ button {
   letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink);
   overflow: visible;
 }
 .hero-morph {
@@ -318,7 +304,7 @@ button {
   -webkit-font-smoothing: antialiased;
 }
 .liquid-title-line--accent {
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 .liquid-title-line--ink {
   color: var(--ink);
@@ -541,7 +527,7 @@ section {
   text-transform: uppercase;
 }
 .section-title em {
-  color: var(--accent);
+  color: var(--ink-soft);
   font-style: normal;
 }
 
@@ -591,7 +577,7 @@ section {
   font-size: clamp(40px, 4.5vw, 68px);
   line-height: 0.78;
   letter-spacing: -0.06em;
-  color: var(--accent);
+  color: var(--ink);
   text-transform: uppercase;
 }
 .stat-card span {
@@ -661,7 +647,7 @@ section {
     ),
     linear-gradient(
       180deg,
-      rgba(209, 255, 26, 0.055),
+      rgba(241, 243, 236, 0.03),
       transparent 36%,
       rgba(241, 243, 236, 0.035)
     ),
@@ -701,8 +687,8 @@ section {
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(209, 255, 26, 0.78),
-    rgba(241, 243, 236, 0.22),
+    rgba(209, 255, 26, 0.5),
+    rgba(241, 243, 236, 0.18),
     transparent 82%
   );
   opacity: 0.66;
@@ -732,8 +718,7 @@ section {
   line-height: 0.72;
   color: rgba(241, 243, 236, 0.95);
   text-shadow:
-    0 18px 54px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(209, 255, 26, 0.06);
+    0 18px 54px rgba(0, 0, 0, 0.55);
   white-space: nowrap;
 }
 .reel-note {
@@ -866,9 +851,8 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* closing section flips to the hero film's lime, ink on top */
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: #0b0c0a;
+  color: var(--ink);
   overflow: hidden;
   isolation: isolate;
 }
@@ -880,8 +864,8 @@ section {
   inset: -8% -6% -10%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.78;
-  mix-blend-mode: multiply;
+  opacity: 0.7;
+  mix-blend-mode: screen;
   filter: blur(0px);
   mask-image: linear-gradient(
     180deg,
@@ -907,17 +891,17 @@ section {
   background:
     linear-gradient(
       90deg,
-      rgba(209, 255, 26, 0.5),
+      rgba(11, 12, 10, 0.55),
       transparent 34%,
       transparent 68%,
-      rgba(209, 255, 26, 0.48)
+      rgba(11, 12, 10, 0.5)
     ),
     linear-gradient(
       180deg,
-      rgba(209, 255, 26, 0.2) 0%,
+      rgba(11, 12, 10, 0.3) 0%,
       transparent 42%,
       transparent 88%,
-      rgba(209, 255, 26, 0.32) 100%
+      rgba(11, 12, 10, 0.4) 100%
     );
   pointer-events: none;
   mask-image: linear-gradient(
@@ -959,13 +943,12 @@ section {
   text-transform: uppercase;
 }
 .contact-title em {
-  /* outlined accent word: lime can't sit on lime, so the stroke carries it */
-  color: transparent;
-  -webkit-text-stroke: clamp(1.5px, 0.18vw, 2.5px) var(--accent-ink);
+  /* the one lime word in the closing section */
+  color: var(--accent);
   font-style: normal;
 }
 .contact-copy {
-  color: rgba(11, 13, 5, 0.7);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.7;
@@ -983,7 +966,7 @@ section {
 .contact-links a {
   display: inline-flex;
   width: max-content;
-  border-bottom: 1px solid rgba(11, 13, 5, 0.3);
+  border-bottom: 1px solid rgba(241, 243, 236, 0.22);
   padding-bottom: 5px;
   transition:
     color 160ms var(--ease-out),
@@ -991,7 +974,7 @@ section {
     transform 160ms var(--ease-out);
 }
 .contact-links a:focus-visible {
-  outline: 2px solid var(--accent-ink);
+  outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 .footer-block {
@@ -1002,7 +985,7 @@ section {
   margin-top: clamp(76px, 10vw, 126px);
 }
 .footer-logo {
-  color: var(--accent-ink);
+  color: var(--ink);
   /* signature script: a sign-off that contrasts with the condensed contact headline */
   font-family: "Pinyon Script", var(--script);
   font-size: clamp(84px, 12vw, 176px);
@@ -1014,10 +997,9 @@ section {
    so the ink letters sit on the paper background like a printed, raised mark. */
 .footer-logo-reveal {
   --logo-shadow:
-    0 1px 1px rgba(16, 16, 16, 0.08),
-    0 4px 8px rgba(16, 16, 16, 0.08),
-    0 14px 24px rgba(16, 16, 16, 0.1),
-    0 32px 56px rgba(16, 16, 16, 0.12);
+    0 2px 2px rgba(0, 0, 0, 0.35),
+    0 8px 16px rgba(0, 0, 0, 0.35),
+    0 24px 48px rgba(0, 0, 0, 0.4);
   position: relative;
   display: inline-grid;
   align-self: flex-end;
@@ -1030,7 +1012,7 @@ section {
   clip-path: inset(0 -0.4em -0.6em -0.4em);
 }
 .footer-logo-reveal:focus-visible {
-  outline: 2px solid var(--accent-ink);
+  outline: 2px solid var(--accent);
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -1047,12 +1029,8 @@ section {
 .footer-logo-cell--alt {
   font-size: 0.82em;
   letter-spacing: 0;
-  color: var(--accent-ink);
-  text-shadow:
-    0 1px 1px rgba(11, 13, 5, 0.08),
-    0 4px 8px rgba(11, 13, 5, 0.08),
-    0 14px 24px rgba(11, 13, 5, 0.1),
-    0 28px 48px rgba(11, 13, 5, 0.12);
+  color: var(--ink);
+  text-shadow: var(--logo-shadow);
 }
 .footer-logo-cell .ch {
   display: inline-block;
@@ -1090,13 +1068,14 @@ section {
   gap: 16px;
   margin-top: 22px;
   border-radius: 999px;
-  background: var(--accent-ink);
+  background: rgba(255, 255, 255, 0.05);
   padding: 12px 16px;
-  color: rgba(209, 255, 26, 0.72);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 10px;
   text-transform: uppercase;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
   transition:
     background 200ms var(--ease-out),
     box-shadow 220ms var(--ease-out);
@@ -1124,16 +1103,9 @@ body.motion-ready .service-card:not(.revealed) {
     color: var(--accent);
   }
   .contact-pill:hover {
-    background-color: var(--accent-2);
+    background-color: var(--accent);
     color: var(--accent-ink);
     transform: translateY(-1px);
-  }
-  .site-nav.is-on-lime .contact-pill:hover {
-    background-color: #000;
-    color: var(--accent);
-  }
-  .site-nav.is-on-lime .nav-pill a:hover {
-    color: rgba(11, 13, 5, 0.55);
   }
   .contact-pill:hover svg {
     transform: translate(2px, -2px) rotate(-8deg);
@@ -1166,12 +1138,11 @@ body.motion-ready .service-card:not(.revealed) {
       0 0 0 1px rgba(209, 255, 26, 0.22);
   }
   .footer-bar:hover {
-    background: #000;
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
+    background: rgba(255, 255, 255, 0.08);
   }
   .contact-links a:hover {
-    color: #000;
-    border-color: #000;
+    color: var(--accent);
+    border-color: var(--accent);
     transform: translateX(4px);
   }
 }
@@ -1314,8 +1285,8 @@ body.motion-ready .service-card:not(.revealed) {
     background-image: linear-gradient(
       180deg,
       transparent 0%,
-      rgba(209, 255, 26, 0.55) 30%,
-      rgba(209, 255, 26, 0.22) 78%,
+      rgba(241, 243, 236, 0.32) 30%,
+      rgba(241, 243, 236, 0.1) 78%,
       transparent 100%
     );
     background-size: auto;
@@ -1530,5 +1501,5 @@ body.motion-ready .split-title:not(.revealed) em .word-in {
   color: var(--ink);
 }
 body.motion-ready .contact-title.split-title:not(.revealed) em .word-in {
-  color: #101010;
+  color: var(--ink);
 }
