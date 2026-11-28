@@ -1425,7 +1425,7 @@ body.motion-ready .service-card:not(.revealed) {
     height: 100svh;
     margin-bottom: -100svh;
     z-index: 0;
-    background: #a3a93f;
+    background: #060606; /* Safari tints its toolbar from this sticky layer */
   }
   .hero-scroll.has-hero-frames .hero-content {
     padding-bottom: 26svh;
