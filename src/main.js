@@ -539,7 +539,7 @@ setTimeout(() => {
   const amountY = coarsePointer ? 48 : 78;
   const separation = coarsePointer ? 100 : 110;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0b0c0a, 1800, 9000);
+  scene.fog = new THREE.Fog(0xf3f2ef, 1800, 9000);
 
   const camera = new THREE.PerspectiveCamera(60, 1, 1, 10000);
   camera.position.set(0, 355, 1220);
@@ -567,11 +567,11 @@ setTimeout(() => {
         iy * separation - (amountY * separation) / 2,
       );
 
-      const warmPoint = (ix * 3 + iy) % 29 === 0;
+      const warmPoint = (ix * 3 + iy) % 11 === 0;
       const palePoint = (ix + iy * 2) % 13 === 0;
-      if (warmPoint) colors.push(0.82, 1.0, 0.1);
-      else if (palePoint) colors.push(0.6, 0.62, 0.58);
-      else colors.push(0.32, 0.33, 0.31);
+      if (warmPoint) colors.push(0.98, 0.42, 0.06);
+      else if (palePoint) colors.push(0.74, 0.68, 0.58);
+      else colors.push(0.055, 0.052, 0.048);
     }
   }
 
