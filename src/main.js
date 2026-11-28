@@ -393,9 +393,21 @@ setTimeout(() => {
     { top: "VISUAL AI", bottom: "DIRECTOR." },
     { top: "THAI", bottom: "NGUYEN." },
   ];
+  // WebKit (Safari, and every browser on iOS) rasterises `filter: url(#svg)` on
+  // HTML at low resolution, so the liquid title turns soft and blobby there.
+  // On WebKit we drop the SVG threshold and run a plain blur crossfade instead,
+  // which keeps the resting title as crisp as on desktop Chrome.
+  const ua = navigator.userAgent;
+  const isWebKitOnly =
+    /iP(hone|ad|od)/.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+    (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg|OPR|FxiOS/.test(ua));
+  if (isWebKitOnly) wrap.classList.add("no-liquid");
   const morphTime = 1.2; // seconds spent morphing between two titles
   const cooldownTime = 2.5; // seconds each title holds fully readable
-  const MAX_BLUR = 20; // px; the threshold filter hides anything blurrier anyway
+  // px; with the threshold filter anything blurrier is hidden anyway. Without
+  // it, a smaller blur keeps the crossfade from turning into a grey smear.
+  const MAX_BLUR = isWebKitOnly ? 8 : 20;
   let textIndex = 0;
   let morph = 0;
   let cooldown = cooldownTime;
@@ -423,6 +435,12 @@ setTimeout(() => {
     setLayerText(layerB, next);
 
     const inverted = 1 - f;
+    if (isWebKitOnly) {
+      // plain crossfade: each layer fades with a little blur, no liquid merge
+      setLayerState(layerB, f, (1 - f) * MAX_BLUR);
+      setLayerState(layerA, inverted, f * MAX_BLUR);
+      return;
+    }
     setLayerState(layerB, Math.pow(f, 0.4), Math.min(8 / f - 8, MAX_BLUR));
     setLayerState(
       layerA,

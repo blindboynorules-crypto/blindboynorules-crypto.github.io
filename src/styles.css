@@ -301,6 +301,9 @@ button {
 .liquid-title-line--ink {
   color: var(--ink);
 }
+.hero-morph.no-liquid .liquid-title-stage {
+  filter: none;
+}
 .liquid-title-filter {
   position: absolute;
   width: 0;
