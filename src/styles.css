@@ -1510,6 +1510,10 @@ liquid-glass.hero-glass {
   background: transparent;
   pointer-events: none;
 }
+liquid-glass.hero-glass--strip {
+  inset: 0 0 auto 0;
+  height: 112px;
+}
 .hero-glass-ghost {
   position: absolute;
   top: 0;

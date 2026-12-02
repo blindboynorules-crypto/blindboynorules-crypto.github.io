@@ -10,15 +10,17 @@
  * real elements drop their CSS frosting and show the ray-traced glass through.
  * Once the hero layer starts to scroll away, everything falls back to the CSS glass.
  */
-import "@zerowing/liquid-glass";
+import "./vendor/liquid-glass.js";
 
 const TARGETS = [
   {
     selector: ".nav-pill",
+    mobileVars: { "--glass-frost": "0.03" },
     vars: { "--glass-frost": "0.12", "--glass-depth": "1.1", "--glass-tint": "rgba(255, 255, 255, 0.06)" },
   },
   {
     selector: ".contact-pill",
+    mobileVars: { "--glass-frost": "0" },
     vars: { "--glass-frost": "0.05", "--glass-dome": "1.4" },
   },
   {
@@ -61,6 +63,8 @@ export function initHeroGlass({ mobileQuery }) {
   let ghosts = [];
   let frameId = 0;
   let active = false;
+  let strip = null; // mobile: the top band of the frame canvas, fed to a nav-height scene
+  const STRIP_HEIGHT = 112;
 
   function teardown() {
     cancelAnimationFrame(frameId);
@@ -82,7 +86,14 @@ export function initHeroGlass({ mobileQuery }) {
     const mobile = mobileQuery.matches;
     // mobile pins the frame canvas, desktop pins the whole sticky hero
     layer = mobile ? framesWrap : sticky;
-    source = mobile ? heroFrames && asVideoSource(heroFrames) : heroVideo;
+    if (mobile && heroFrames) {
+      // Only the nav needs glass on mobile, so the scene is just a band across the
+      // top: far fewer pixels to ray-trace, so it can render at the phone's full 3x.
+      strip = strip || asVideoSource(document.createElement("canvas"));
+      source = strip;
+    } else {
+      source = heroVideo;
+    }
     if (!layer || !source) return;
     // the mobile frame layer is display:none until its first frame is in; a scene
     // created at zero size never recovers its framebuffer, so wait for real size
@@ -93,7 +104,8 @@ export function initHeroGlass({ mobileQuery }) {
 
     scene = document.createElement("liquid-glass");
     scene.className = "hero-glass";
-    scene.setAttribute("dim", mobile ? "0.1" : "0.2");
+    scene.setAttribute("dim", mobile ? "0" : "0.2");
+    if (mobile) scene.classList.add("hero-glass--strip");
     scene.setAttribute("aria-hidden", "true");
 
     ghosts = TARGETS.filter((t) => !(mobile && t.desktopOnly))
@@ -103,7 +115,8 @@ export function initHeroGlass({ mobileQuery }) {
         const ghost = document.createElement("div");
         ghost.className = "hero-glass-ghost";
         ghost.setAttribute("glass", "");
-        for (const [k, v] of Object.entries(t.vars)) ghost.style.setProperty(k, v);
+        const vars = { ...t.vars, ...(mobile ? t.mobileVars : null) };
+        for (const [k, v] of Object.entries(vars)) ghost.style.setProperty(k, v);
         scene.append(ghost);
         return { target, ghost, key: "" };
       })
@@ -122,6 +135,17 @@ export function initHeroGlass({ mobileQuery }) {
     if (scene.video !== source) scene.video = source;
 
     const layerRect = layer.getBoundingClientRect();
+    if (source === strip && heroFrames.width > 1 && layerRect.height > 0) {
+      // copy the band of the frame canvas that sits under the strip scene
+      const h = Math.round((heroFrames.height * STRIP_HEIGHT) / layerRect.height);
+      if (strip.width !== heroFrames.width || strip.height !== h) {
+        strip.width = heroFrames.width;
+        strip.height = h;
+      }
+      strip
+        .getContext("2d")
+        .drawImage(heroFrames, 0, 0, strip.width, h, 0, 0, strip.width, h);
+    }
     const pinned =
       layerRect.top > -1 && layerRect.bottom > window.innerHeight * 0.5;
     const ready = source.readyState >= 2;
