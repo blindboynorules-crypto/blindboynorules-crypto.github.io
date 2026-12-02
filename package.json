@@ -10,6 +10,7 @@
     "format": "prettier --write index.html src/**/*.{css,js} EDITING.md"
   },
   "dependencies": {
+    "@zerowing/liquid-glass": "github:MuhammadaliMS/liquid-glass",
     "motion": "^12.38.0",
     "three": "^0.184.0"
   },

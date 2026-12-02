@@ -1,4 +1,5 @@
 /* Portfolio interactions: scroll video, reveal motion, title morph and contact particles. */
+import { initHeroGlass } from "./hero-glass.js";
 const prefersReduced = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -703,3 +704,5 @@ setTimeout(() => {
     logo.addEventListener("click", () => flip(!logo.classList.contains("is-flipped")));
   }
 })();
+
+initHeroGlass({ mobileQuery: mobileHeroQuery });
